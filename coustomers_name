@@ -1,0 +1,178 @@
+# STEP 1: STORE CUSTOMER ORDERS
+
+
+# List of customer names
+customers = ["Anshika", "Rahul", "Priya", "Amit"]
+
+# List of tuples
+# Each tuple contains:
+# (Customer Name, Product Name, Price, Category)
+orders = [
+    ("Anshika", "Laptop", 800, "Electronics"),
+    ("Anshika", "Headphones", 50, "Electronics"),
+    ("Rahul", "Shirt", 30, "Clothing"),
+    ("Rahul", "Jeans", 40, "Clothing"),
+    ("Priya", "Mixer", 120, "Home Essentials"),
+    ("Amit", "Mobile", 600, "Electronics"),
+    ("Amit", "T-shirt", 25, "Clothing")
+]
+
+# Dictionary to store customer name as key
+# and list of purchased products as value
+customer_orders = {}
+
+# Loop through each order tuple
+for order in orders:
+    # Unpacking tuple values
+    name, product, price, category = order
+    
+    # If customer not already in dictionary, create empty list
+    if name not in customer_orders:
+        customer_orders[name] = []
+    
+    # Add product to customer's product list
+    customer_orders[name].append(product)
+
+
+# ----------------------------------
+# STEP 2: CLASSIFY PRODUCTS BY CATEGORY
+# ----------------------------------
+
+# Dictionary mapping product name to its category
+product_category = {
+    "Laptop": "Electronics",
+    "Headphones": "Electronics",
+    "Mobile": "Electronics",
+    "Shirt": "Clothing",
+    "Jeans": "Clothing",
+    "T-shirt": "Clothing",
+    "Mixer": "Home Essentials"
+}
+
+# Create a set to store unique product categories
+categories = set(product_category.values())
+
+# Display available categories
+print("Available Product Categories:", categories)
+
+
+# ----------------------------------
+# STEP 3: ANALYZE CUSTOMER ORDERS
+# ----------------------------------
+
+# Dictionary to store total spending per customer
+customer_spending = {}
+
+# Loop through all orders
+for order in orders:
+    name, product, price, category = order
+    
+    # Add price to customer's total spending
+    # get(name, 0) returns 0 if customer not found
+    customer_spending[name] = customer_spending.get(name, 0) + price
+
+
+# Dictionary to store customer classification
+customer_classification = {}
+
+# Loop through customer spending data
+for name, total in customer_spending.items():
+    
+    # Classify customers based on total spending
+    if total > 100:
+        customer_classification[name] = "High-Value Buyer"
+    elif 50 <= total <= 100:
+        customer_classification[name] = "Moderate Buyer"
+    else:
+        customer_classification[name] = "Low-Value Buyer"
+
+
+# ----------------------------------
+# STEP 4: GENERATE BUSINESS INSIGHTS
+# ----------------------------------
+
+# Dictionary to store revenue per product category
+category_revenue = {}
+
+# Loop through orders to calculate category-wise revenue
+for order in orders:
+    name, product, price, category = order
+    
+    # Add price to respective category
+    category_revenue[category] = category_revenue.get(category, 0) + price
+
+
+# Set to store unique products
+unique_products = set()
+
+# Extract product names from orders
+for order in orders:
+    unique_products.add(order[1])
+
+print("Unique Products:", unique_products)
+
+
+# List comprehension to find customers who bought Electronics
+electronics_customers = [
+    order[0] for order in orders if order[3] == "Electronics"
+]
+
+# Convert to set and back to list to remove duplicates
+electronics_customers = list(set(electronics_customers))
+
+print("Customers who purchased Electronics:", electronics_customers)
+
+
+# Sorting customers based on spending (highest first)
+top_customers = sorted(
+    customer_spending.items(),
+    key=lambda x: x[1],   # sort by spending amount
+    reverse=True         # descending order
+)[:3]                    # top 3 customers
+
+print("Top 3 Highest Spending Customers:", top_customers)
+
+
+# ----------------------------------
+# STEP 5: ORGANIZE AND DISPLAY DATA
+# ----------------------------------
+
+# Print summary of each customer
+for name in customer_spending:
+    print(
+        f"{name} spent ${customer_spending[name]} "
+        f"and is a {customer_classification[name]}"
+    )
+
+
+# Dictionary to store categories purchased by each customer
+customer_categories = {}
+
+# Loop through orders
+for order in orders:
+    name, product, price, category = order
+    
+    # Create empty set if customer not present
+    if name not in customer_categories:
+        customer_categories[name] = set()
+    
+    # Add category to customer's category set
+    customer_categories[name].add(category)
+
+
+# Find customers who purchased from multiple categories
+multi_category_customers = [
+    name for name, cats in customer_categories.items()
+    if len(cats) > 1
+]
+
+print("Customers who purchased from multiple categories:", multi_category_customers)
+
+
+# Find customers who bought both Electronics and Clothing
+common_customers = [
+    name for name, cats in customer_categories.items()
+    if "Electronics" in cats and "Clothing" in cats
+]
+
+print("Customers who bought both Electronics and Clothing:", common_customers)
